@@ -106,6 +106,8 @@ function CampusMapInner() {
       }
     }
 
+    let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+
     if (apiStatus === APILoadingStatus.LOADED && placesLib) {
       void resolveCampusAddress();
     } else if (
@@ -113,10 +115,23 @@ function CampusMapInner() {
       apiStatus === APILoadingStatus.AUTH_FAILURE
     ) {
       setLookupDone(true);
+    } else if (apiStatus === APILoadingStatus.LOADED && !placesLib) {
+      fallbackTimer = setTimeout(() => {
+        void resolveCampusAddress();
+      }, 2000);
+    } else {
+      fallbackTimer = setTimeout(() => {
+        if (!cancelled) {
+          void resolveCampusAddress();
+        }
+      }, 5000);
     }
 
     return () => {
       cancelled = true;
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+      }
     };
   }, [apiStatus, placesLib]);
 
@@ -147,8 +162,8 @@ function CampusMapInner() {
     );
   }
 
-  if (!lookupDone || !resolved) {
-    if (lookupDone && !resolved) {
+  if (!lookupDone || !resolved || apiStatus !== APILoadingStatus.LOADED) {
+    if (lookupDone && (!resolved || apiStatus !== APILoadingStatus.LOADED)) {
       const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
       if (apiKey) {
         const embedSrc = `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(

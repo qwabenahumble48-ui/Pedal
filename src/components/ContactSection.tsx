@@ -326,9 +326,9 @@ export function ContactSection({ prefillMessage, prefillType }: ContactSectionPr
             </StaggerGrid>
 
             {/* Interactive Google Map for Pedal Prestige School */}
-            <ScrollReveal delay={0.1}>
+            <div>
               <SchoolLocationMap />
-            </ScrollReveal>
+            </div>
           </div>
 
           {/* Right Column: Functional Contact Form */}
