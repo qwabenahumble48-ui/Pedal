@@ -1,6 +1,8 @@
 import { Check, Copy, MessageCircle, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import { schoolConfig } from '../config/schoolConfig';
+import { EASE_EDITORIAL } from './MotionPrimitives';
 
 export function WhatsAppFloatingButton() {
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -25,12 +27,17 @@ export function WhatsAppFloatingButton() {
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3">
-      {popoverOpen && !isReady && (
-        <div
-          role="dialog"
-          aria-label="WhatsApp Enquiry Information"
-          className="w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl text-left"
-        >
+      <AnimatePresence>
+        {popoverOpen && !isReady && (
+          <motion.div
+            role="dialog"
+            aria-label="WhatsApp Enquiry Information"
+            initial={{ opacity: 0, y: 10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+            className="w-[calc(100vw-2rem)] max-w-80 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl text-left"
+          >
           <div className="flex items-start justify-between gap-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#138A52]">
@@ -85,31 +92,42 @@ export function WhatsAppFloatingButton() {
               Use Contact Form
             </a>
           </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {isReady && waHref ? (
-        <a
+        <motion.a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Pedal Prestige School on WhatsApp"
-          className="inline-flex items-center gap-2.5 rounded-full bg-[#138A52] px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#0f7243] transition-transform duration-150 hover:scale-[1.03] min-h-[48px]"
+          initial={{ opacity: 0, y: 16, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.45, delay: 0.5, ease: EASE_EDITORIAL }}
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          className="inline-flex items-center gap-2.5 rounded-full bg-[#138A52] px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#0f7243] min-h-[48px]"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
           <span className="hidden sm:inline">WhatsApp Us</span>
-        </a>
+        </motion.a>
       ) : (
-        <button
+        <motion.button
           type="button"
           onClick={() => setPopoverOpen((prev) => !prev)}
           aria-label="WhatsApp enquiry options"
           aria-expanded={popoverOpen}
-          className="inline-flex items-center gap-2.5 rounded-full bg-[#138A52] px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#0f7243] transition-transform duration-150 hover:scale-[1.03] min-h-[48px] cursor-pointer"
+          initial={{ opacity: 0, y: 16, scale: 0.92 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.45, delay: 0.5, ease: EASE_EDITORIAL }}
+          whileHover={{ scale: 1.04, y: -2 }}
+          whileTap={{ scale: 0.96 }}
+          className="inline-flex items-center gap-2.5 rounded-full bg-[#138A52] px-4 py-3 text-sm font-semibold text-white shadow-lg hover:bg-[#0f7243] min-h-[48px] cursor-pointer"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
           <span className="hidden sm:inline">WhatsApp</span>
-        </button>
+        </motion.button>
       )}
     </div>
   );

@@ -5,7 +5,9 @@ import {
   ShieldCheck,
   Users,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { schoolConfig, type WhyChooseUsItem } from '../config/schoolConfig';
+import { EASE_EDITORIAL, ScrollReveal, StaggerGrid, StaggerItem } from './MotionPrimitives';
 
 function PillarIcon({ name }: { name: WhyChooseUsItem['iconName'] }) {
   const iconClass = 'h-5 w-5 text-[#FFC928]';
@@ -29,7 +31,7 @@ export function WhyChooseUsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Intro */}
-          <div className="lg:col-span-4">
+          <ScrollReveal className="lg:col-span-4">
             <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#138A52]">
               {schoolConfig.whyChooseUs.sectionHeading}
             </p>
@@ -41,42 +43,49 @@ export function WhyChooseUsSection() {
               Families across the Greater Accra Region trust Pedal Prestige School for disciplined academics, attentive mentorship, and character formation.
             </p>
             <div className="mt-7 sm:mt-8">
-              <a
+              <motion.a
                 href="#contact"
-                className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg bg-[#FFC928] px-5 py-3 min-h-[44px] text-sm font-semibold text-[#08265C] hover:bg-[#F2B705] transition-colors whitespace-nowrap"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.15, ease: EASE_EDITORIAL }}
+                className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg bg-[#FFC928] px-5 py-3 min-h-[44px] text-sm font-semibold text-[#08265C] hover:bg-[#F2B705] transition-colors whitespace-nowrap shadow-xs"
               >
                 Book an Admission Enquiry
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right 5-Pillar Grid */}
           <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <StaggerGrid staggerDelay={0.07} className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {schoolConfig.whyChooseUs.items.map((item, idx) => (
-                <div
+                <StaggerItem
                   key={item.number}
-                  className={`rounded-2xl border border-slate-200 bg-[#F2F6FC]/55 p-6 transition-colors duration-150 hover:border-[#08265C]/30 hover:bg-[#F2F6FC] ${
-                    idx === 4 ? 'sm:col-span-2' : ''
-                  }`}
+                  className={idx === 4 ? 'sm:col-span-2' : ''}
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#08265C]">
-                      <PillarIcon name={item.iconName} />
+                  <motion.div
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+                    className="group h-full rounded-2xl border border-slate-200 bg-[#F2F6FC]/55 p-6 transition-colors duration-150 hover:border-[#08265C]/30 hover:bg-[#F2F6FC] hover:shadow-sm"
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#08265C] transition-transform duration-200 group-hover:scale-105">
+                        <PillarIcon name={item.iconName} />
+                      </div>
+                      <span className="font-mono text-xs font-medium tabular-nums text-slate-400">
+                        {item.number}
+                      </span>
                     </div>
-                    <span className="font-mono text-xs font-medium tabular-nums text-slate-400">
-                      {item.number}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-[#08265C]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
+                    <h3 className="mt-5 font-display text-lg font-bold text-[#08265C]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {item.description}
+                    </p>
+                  </motion.div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGrid>
           </div>
         </div>
       </div>

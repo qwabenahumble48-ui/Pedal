@@ -1,5 +1,6 @@
 import { ExternalLink, Facebook, Lock, Mail, MapPin, Phone } from 'lucide-react';
 import { schoolConfig } from '../config/schoolConfig';
+import { StaggerGrid, StaggerItem } from './MotionPrimitives';
 import { SchoolCrest } from './SchoolCrest';
 
 interface FooterProps {
@@ -10,9 +11,9 @@ export function Footer({ onOpenAdmin }: FooterProps) {
   return (
     <footer className="bg-[#08265C] text-white border-t border-[#FFC928]/40">
       <div className="mx-auto max-w-7xl px-4 pt-12 pb-24 sm:py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <StaggerGrid staggerDelay={0.07} className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* School Identity */}
-          <div className="lg:col-span-4">
+          <StaggerItem className="lg:col-span-4">
             <div className="flex items-center gap-3.5">
               <SchoolCrest size={48} />
               <div>
@@ -27,10 +28,10 @@ export function Footer({ onOpenAdmin }: FooterProps) {
             <p className="mt-4 text-sm leading-relaxed text-white/80 max-w-sm">
               Committed to quality education and the holistic academic, moral, and social development of learners in the Greater Accra Region, Ghana.
             </p>
-          </div>
+          </StaggerItem>
 
           {/* Quick Navigation */}
-          <div className="lg:col-span-2">
+          <StaggerItem className="lg:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFC928]">
               Quick Links
             </h3>
@@ -61,10 +62,10 @@ export function Footer({ onOpenAdmin }: FooterProps) {
                 </a>
               </li>
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* Academic Programmes */}
-          <div className="lg:col-span-3">
+          <StaggerItem className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFC928]">
               Academic Programmes
             </h3>
@@ -77,10 +78,10 @@ export function Footer({ onOpenAdmin }: FooterProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* Contact Information */}
-          <div className="lg:col-span-3">
+          <StaggerItem className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFC928]">
               Contact Details
             </h3>
@@ -132,8 +133,8 @@ export function Footer({ onOpenAdmin }: FooterProps) {
                 </a>
               </li>
             </ul>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerGrid>
 
         <div className="mt-10 sm:mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-8 sm:flex-row sm:items-center">
           <p className="text-xs text-white/70">

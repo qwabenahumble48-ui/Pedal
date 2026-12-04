@@ -17,7 +17,9 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { EASE_EDITORIAL } from './MotionPrimitives';
 
 interface AdminPortalModalProps {
   isOpen: boolean;
@@ -257,20 +259,28 @@ export function AdminPortalModal({ isOpen, onClose }: AdminPortalModalProps) {
     [enquiries, selectedId]
   );
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Pedal Prestige School Staff Admin Portal"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#05193E]/80 p-2 sm:p-6 backdrop-blur-xs"
-      onClick={onClose}
-    >
-      <div
-        className="flex h-[92dvh] sm:h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Pedal Prestige School Staff Admin Portal"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#05193E]/80 p-2 sm:p-6 backdrop-blur-xs"
+          onClick={onClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.24, ease: EASE_EDITORIAL }}
+            className="flex h-[92dvh] sm:h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
         {/* Modal Header */}
         <div className="flex items-center justify-between gap-3 sm:gap-4 border-b border-white/15 bg-[#08265C] px-4 py-3.5 sm:px-5 sm:py-4 text-white">
           <div className="flex items-center gap-3 min-w-0">
@@ -768,7 +778,9 @@ export function AdminPortalModal({ isOpen, onClose }: AdminPortalModalProps) {
             )}
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

@@ -1,6 +1,8 @@
 import { BookOpen, Check, UserCheck } from 'lucide-react';
+import { motion } from 'motion/react';
 import { useState } from 'react';
 import { schoolConfig } from '../config/schoolConfig';
+import { EASE_EDITORIAL, ScrollReveal, StaggerGrid, StaggerItem } from './MotionPrimitives';
 
 export function AboutSection() {
   const [imageError, setImageError] = useState(false);
@@ -12,47 +14,54 @@ export function AboutSection() {
         <div className="grid grid-cols-1 items-stretch gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Narrative & Commitments */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#138A52]">
-              {schoolConfig.identity.region}
-            </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#08265C]">
-              {schoolConfig.about.heading}
-            </h2>
-            <div className="mt-4 h-0.5 w-14 bg-[#FFC928]" aria-hidden="true" />
+            <ScrollReveal>
+              <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#138A52]">
+                {schoolConfig.identity.region}
+              </p>
+              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#08265C]">
+                {schoolConfig.about.heading}
+              </h2>
+              <div className="mt-4 h-0.5 w-14 bg-[#FFC928]" aria-hidden="true" />
 
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-700 max-w-prose">
-              {schoolConfig.about.description}
-            </p>
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-slate-700 max-w-prose">
+                {schoolConfig.about.description}
+              </p>
+            </ScrollReveal>
 
             {/* Clean Hairline Pillars List */}
-            <ul className="mt-8 divide-y divide-slate-200 border-t border-b border-slate-200">
+            <StaggerGrid
+              staggerDelay={0.07}
+              className="mt-8 divide-y divide-slate-200 border-t border-b border-slate-200"
+            >
               {schoolConfig.about.pillars.map((pillar) => (
-                <li key={pillar} className="flex items-center gap-3.5 py-3.5">
-                  <span
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#F2F6FC] text-[#138A52]"
-                    aria-hidden="true"
-                  >
-                    <Check className="h-4 w-4 stroke-[2.5]" />
-                  </span>
-                  <span className="text-sm sm:text-base font-medium text-[#08265C]">
-                    {pillar}
-                  </span>
-                </li>
+                <StaggerItem key={pillar}>
+                  <div className="flex items-center gap-3.5 py-3.5 group">
+                    <span
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#F2F6FC] text-[#138A52] transition-transform duration-150 group-hover:scale-110"
+                      aria-hidden="true"
+                    >
+                      <Check className="h-4 w-4 stroke-[2.5]" />
+                    </span>
+                    <span className="text-sm sm:text-base font-medium text-[#08265C]">
+                      {pillar}
+                    </span>
+                  </div>
+                </StaggerItem>
               ))}
-            </ul>
+            </StaggerGrid>
           </div>
 
           {/* Right Classroom Image */}
-          <div className="lg:col-span-6 flex flex-col">
+          <ScrollReveal delay={0.12} className="lg:col-span-6 flex flex-col">
             <figure className="flex-1 flex flex-col">
-              <div className="relative flex-1 aspect-[4/3] sm:aspect-auto sm:min-h-[360px] overflow-hidden rounded-2xl border border-slate-200 bg-[#F2F6FC]">
+              <div className="group relative flex-1 aspect-[4/3] sm:aspect-auto sm:min-h-[360px] overflow-hidden rounded-2xl border border-slate-200 bg-[#F2F6FC]">
                 {!imageError ? (
                   <img
                     src={schoolConfig.about.image}
                     alt={schoolConfig.about.imageAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setImageError(true)}
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
@@ -70,21 +79,27 @@ export function AboutSection() {
                 {schoolConfig.about.imageCaption}
               </figcaption>
             </figure>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* School Leadership / Administrator Feature */}
-        <div className="mt-12 sm:mt-16 pt-10 sm:pt-14 border-t border-slate-200">
+        <ScrollReveal delay={0.08} className="mt-12 sm:mt-16 pt-10 sm:pt-14 border-t border-slate-200">
           <div className="grid grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-12 rounded-2xl border border-slate-200 bg-[#F2F6FC]/65 p-5 sm:p-8">
-            <div className="lg:col-span-4 flex justify-center lg:justify-start">
-              <div className="relative aspect-[4/5] w-full max-w-[210px] sm:max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-[#08265C] shadow-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: EASE_EDITORIAL }}
+              className="lg:col-span-4 flex justify-center lg:justify-start"
+            >
+              <div className="group relative aspect-[4/5] w-full max-w-[210px] sm:max-w-[260px] overflow-hidden rounded-2xl border border-slate-200 bg-[#08265C] shadow-sm">
                 {!adminImageError ? (
                   <img
                     src={schoolConfig.about.administrator.image}
                     alt={schoolConfig.about.administrator.imageAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setAdminImageError(true)}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-white">
@@ -95,7 +110,7 @@ export function AboutSection() {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
 
             <div className="lg:col-span-8 text-center lg:text-left">
               <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#138A52]">
@@ -117,7 +132,7 @@ export function AboutSection() {
               </blockquote>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
